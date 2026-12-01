@@ -30,7 +30,7 @@
 </head>
 <body class="pb-24">
 
-    <!-- MODAL DE TROCA DE CIDADE (ABRE AO CLICAR NO BOTÃO DA CIDADE NO CABEÇALHO) -->
+    <!-- MODAL DE TROCA DE CIDADE -->
     <div id="modal-cidade" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center relative">
             <button type="button" id="btn-fechar-modal-cidade" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
@@ -106,7 +106,7 @@
         </div>
     </div>
 
-    <!-- LISTA DE PRODUTOS (JÁ PRÉ-RENDERIZADA PARA EDITAR VISUALMENTE) -->
+    <!-- LISTA DE PRODUTOS -->
     <main class="container-tiao px-4 mt-1 space-y-4" id="lista-produtos">
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col">
             <div class="w-full h-44 sm:h-52 bg-stone-100 relative overflow-hidden">
@@ -173,108 +173,135 @@
         </div>
     </div>
 
-    <!-- MODAL DE CHECKOUT -->
+    <!-- MODAL DE CHECKOUT EM 2 ETAPAS -->
     <div id="modal-checkout" class="fixed inset-0 bg-black/65 z-50 hidden flex items-end sm:items-center justify-center backdrop-blur-sm">
         <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl">
             
+            <!-- Cabeçalho do Checkout -->
             <div class="p-4 border-b flex items-center justify-between">
-                <h3 class="font-bold text-lg text-gray-800"><i class="fas fa-shopping-bag text-tiao-red mr-2"></i>Finalizar Pedido (<span id="checkout-cidade-titulo">Serra / ES</span>)</h3>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800"><i class="fas fa-shopping-bag text-tiao-red mr-2"></i>Finalizar Pedido (<span id="checkout-cidade-titulo">Serra / ES</span>)</h3>
+                    <p id="checkout-subtitulo-etapa" class="text-xs text-gray-500 mt-0.5">Etapa 1 de 2 — Dados do Pedido e Entrega</p>
+                </div>
                 <button type="button" id="btn-fechar-checkout" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
+            <!-- CORPO ROLÁVEL -->
             <div class="p-4 overflow-y-auto space-y-5 flex-1">
-                <div>
-                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider mb-2">Seus Itens</h4>
-                    <div id="checkout-itens" class="space-y-2 bg-gray-50 p-3 rounded-xl border border-gray-100"></div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Seus Dados</h4>
-                    <input type="text" id="cliente-nome" placeholder="Seu Nome Completo *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
-                    <input type="tel" id="cliente-whats" placeholder="Seu WhatsApp (DDD + Número) *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Entrega ou Retirada</h4>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="btn-tipo-entrega" class="py-2.5 px-3 rounded-xl border-2 border-tiao-red bg-red-50 text-tiao-red font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fas fa-motorcycle"></i> Entrega
-                        </button>
-                        <button type="button" id="btn-tipo-retirada" class="py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fas fa-store"></i> Retirar no Local
-                        </button>
+                
+                <!-- ETAPA 1: DADOS E ENDEREÇO -->
+                <div id="etapa-1-dados" class="space-y-5">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider mb-2">Seus Itens</h4>
+                        <div id="checkout-itens" class="space-y-2 bg-gray-50 p-3 rounded-xl border border-gray-100"></div>
                     </div>
 
-                    <div id="box-endereco" class="space-y-2.5 pt-1">
-                        <select id="select-bairro" class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white focus:outline-red-500"></select>
-                        <input type="text" id="cliente-rua" placeholder="Rua / Avenida *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
-                        <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="cliente-numero" placeholder="Número *" class="col-span-1 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
-                            <input type="text" id="cliente-ref" placeholder="Complemento / Ponto de Ref." class="col-span-2 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Seus Dados</h4>
+                        <input type="text" id="cliente-nome" placeholder="Seu Nome Completo *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                        <input type="tel" id="cliente-whats" placeholder="Seu WhatsApp (DDD + Número) *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Entrega ou Retirada</h4>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-tipo-entrega" class="py-2.5 px-3 rounded-xl border-2 border-tiao-red bg-red-50 text-tiao-red font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fas fa-motorcycle"></i> Entrega
+                            </button>
+                            <button type="button" id="btn-tipo-retirada" class="py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fas fa-store"></i> Retirar no Local
+                            </button>
                         </div>
-                    </div>
-                </div>
 
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Forma de Pagamento</h4>
-                    <label id="label-pix" class="flex items-center justify-between p-3 border-2 border-tiao-red bg-red-50/40 rounded-xl cursor-pointer">
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="pagamento" value="PIX" checked class="accent-red-600 w-4 h-4">
-                            <div>
-                                <p class="font-bold text-sm text-gray-800"><i class="fab fa-pix text-teal-600 mr-1"></i> PIX (QR Code ou Copia e Cola)</p>
-                                <p class="text-xs text-gray-500">Aprovação imediata com código gerado na tela</p>
+                        <div id="box-endereco" class="space-y-2.5 pt-1">
+                            <select id="select-bairro" class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white focus:outline-red-500"></select>
+                            <input type="text" id="cliente-rua" placeholder="Rua / Avenida *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                            <div class="grid grid-cols-3 gap-2">
+                                <input type="text" id="cliente-numero" placeholder="Número *" class="col-span-1 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                                <input type="text" id="cliente-ref" placeholder="Complemento / Ponto de Ref." class="col-span-2 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
                             </div>
                         </div>
+                    </div>
+
+                    <div>
+                        <textarea id="cliente-obs" rows="2" placeholder="Alguma observação? (Ex: deixar na portaria, etc.)" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500"></textarea>
+                    </div>
+
+                    <div class="bg-gray-100 p-3.5 rounded-xl space-y-1.5 text-sm">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span id="resumo-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Taxa de Entrega</span>
+                            <span id="resumo-frete">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between font-extrabold text-base text-gray-900 pt-1.5 border-t border-gray-200">
+                            <span>Total a Pagar</span>
+                            <span id="resumo-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 2: PAGAMENTO PIX OBRIGATÓRIO ANTES DO ENVIO -->
+                <div id="etapa-2-pagamento" class="hidden space-y-4">
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
+                        <i class="fas fa-info-circle text-amber-600 mt-0.5"></i>
+                        <p class="text-xs text-amber-900 leading-relaxed">
+                            <strong>Atenção:</strong> Seu pedido só é enviado para produção após a confirmação do pagamento PIX abaixo.
+                        </p>
+                    </div>
+
+                    <div id="box-pix" class="bg-teal-50 border border-teal-200 rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-teal-800 uppercase"><i class="fas fa-qrcode mr-1"></i> Pague com PIX</span>
+                            <span id="pix-valor-badge" class="text-sm font-extrabold bg-teal-600 text-white px-3 py-1 rounded-lg">R$ 0,00</span>
+                        </div>
+
+                        <!-- QR CODE GERADO DINAMICAMENTE -->
+                        <div class="flex flex-col items-center justify-center bg-white border border-teal-200 rounded-xl p-3.5 shadow-xs">
+                            <img id="pix-qrcode-img" src="" alt="QR Code PIX" class="w-48 h-48 object-contain">
+                            <span class="text-[11px] font-semibold text-gray-500 mt-2">Aponte a câmera do app do seu banco para pagar</span>
+                        </div>
+
+                        <p class="text-xs text-teal-800 font-medium">Ou copie o código PIX Copia e Cola:</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="pix-copia-cola" readonly class="w-full bg-white border border-teal-300 rounded-lg px-2.5 py-2 text-xs text-gray-600 font-mono select-all">
+                            <button type="button" id="btn-copiar-pix" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer">
+                                <i class="fas fa-copy mr-1"></i> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CHECKBOX DE CONFIRMAÇÃO DE PAGAMENTO -->
+                    <label class="flex items-start gap-3 p-3.5 bg-white border-2 border-gray-300 rounded-xl cursor-pointer hover:border-green-600 transition select-none">
+                        <input type="checkbox" id="check-pix-pago" class="w-5 h-5 mt-0.5 accent-green-600 rounded cursor-pointer">
+                        <span class="text-xs sm:text-sm font-bold text-gray-800 leading-snug">
+                            Já realizei o pagamento PIX e vou anexar o comprovante no WhatsApp agora.
+                        </span>
                     </label>
                 </div>
 
-                <div id="box-pix" class="bg-teal-50 border border-teal-200 rounded-xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-teal-800 uppercase"><i class="fas fa-qrcode mr-1"></i> Pague com PIX</span>
-                        <span id="pix-valor-badge" class="text-xs font-extrabold bg-teal-600 text-white px-2.5 py-0.5 rounded">R$ 0,00</span>
-                    </div>
-
-                    <!-- QR CODE GERADO DINAMICAMENTE -->
-                    <div class="flex flex-col items-center justify-center bg-white border border-teal-200 rounded-xl p-3 shadow-xs">
-                        <img id="pix-qrcode-img" src="" alt="QR Code PIX" class="w-44 h-44 object-contain">
-                        <span class="text-[11px] font-semibold text-gray-500 mt-1.5">Aponte a câmera do app do seu banco para pagar</span>
-                    </div>
-
-                    <p class="text-xs text-teal-700">Ou copie o código abaixo e anexe o comprovante no WhatsApp ao enviar o pedido:</p>
-                    <div class="flex gap-2">
-                        <input type="text" id="pix-copia-cola" readonly class="w-full bg-white border border-teal-300 rounded-lg px-2.5 py-2 text-xs text-gray-600 font-mono select-all">
-                        <button type="button" id="btn-copiar-pix" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer">
-                            <i class="fas fa-copy mr-1"></i> Copiar
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <textarea id="cliente-obs" rows="2" placeholder="Alguma observação? (Ex: deixar na portaria, etc.)" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500"></textarea>
-                </div>
-
-                <div class="bg-gray-100 p-3.5 rounded-xl space-y-1.5 text-sm">
-                    <div class="flex justify-between text-gray-600">
-                        <span>Subtotal</span>
-                        <span id="resumo-subtotal">R$ 0,00</span>
-                    </div>
-                    <div class="flex justify-between text-gray-600">
-                        <span>Taxa de Entrega</span>
-                        <span id="resumo-frete">R$ 0,00</span>
-                    </div>
-                    <div class="flex justify-between font-extrabold text-base text-gray-900 pt-1.5 border-t border-gray-200">
-                        <span>Total a Pagar</span>
-                        <span id="resumo-total">R$ 0,00</span>
-                    </div>
-                </div>
             </div>
 
+            <!-- RODAPÉ COM BOTÕES DE AÇÃO POR ETAPA -->
             <div class="p-4 border-t bg-white">
-                <button type="button" id="btn-enviar-whatsapp" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg text-base transition cursor-pointer">
-                    <i class="fab fa-whatsapp text-xl"></i> Enviar Pedido no WhatsApp
+                <!-- Botão da Etapa 1 -->
+                <button type="button" id="btn-ir-pagamento" class="w-full bg-tiao-red hover:bg-tiao-red-dark text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg text-base transition cursor-pointer">
+                    <span>Ir para Pagamento PIX</span> <i class="fas fa-arrow-right"></i>
                 </button>
+
+                <!-- Botões da Etapa 2 -->
+                <div id="acoes-etapa-2" class="hidden flex gap-2">
+                    <button type="button" id="btn-voltar-dados" class="px-4 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-sm transition cursor-pointer">
+                        <i class="fas fa-arrow-left mr-1"></i> Voltar
+                    </button>
+                    <button type="button" id="btn-enviar-whatsapp" disabled class="flex-1 bg-gray-300 text-gray-500 font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base transition cursor-not-allowed">
+                        <i class="fab fa-whatsapp text-xl"></i> Enviar Pedido Pago
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -357,6 +384,44 @@
         let tipoEntrega = "entrega";
 
         const formatarMoeda = (valor) => "R$ " + Number(valor).toFixed(2).replace(".", ",");
+
+        function mostrarEtapaCheckout(etapa) {
+            const e1 = document.getElementById("etapa-1-dados");
+            const e2 = document.getElementById("etapa-2-pagamento");
+            const btnIr = document.getElementById("btn-ir-pagamento");
+            const acoes2 = document.getElementById("acoes-etapa-2");
+            const sub = document.getElementById("checkout-subtitulo-etapa");
+
+            if (etapa === 1) {
+                e1.classList.remove("hidden");
+                e2.classList.add("hidden");
+                btnIr.classList.remove("hidden");
+                acoes2.classList.add("hidden");
+                sub.textContent = "Etapa 1 de 2 — Dados do Pedido e Entrega";
+            } else {
+                e1.classList.add("hidden");
+                e2.classList.remove("hidden");
+                btnIr.classList.add("hidden");
+                acoes2.classList.remove("hidden");
+                sub.textContent = "Etapa 2 de 2 — Pagamento PIX e Envio";
+                atualizarTotais();
+
+                // Reseta o checkbox de pagamento ao entrar na etapa 2
+                const chk = document.getElementById("check-pix-pago");
+                chk.checked = false;
+                atualizarEstadoBotaoWhatsapp(false);
+            }
+        }
+
+        function atualizarEstadoBotaoWhatsapp(liberado) {
+            const btn = document.getElementById("btn-enviar-whatsapp");
+            btn.disabled = !liberado;
+            if (liberado) {
+                btn.className = "flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg text-sm sm:text-base transition cursor-pointer";
+            } else {
+                btn.className = "flex-1 bg-gray-300 text-gray-500 font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base transition cursor-not-allowed";
+            }
+        }
 
         function selecionarCidade(cidade) {
             cidadeAtual = cidade;
@@ -604,10 +669,34 @@
             document.getElementById("modal-checkout").classList.remove("hidden");
             renderizarCheckoutItens();
             atualizarTotais();
+            mostrarEtapaCheckout(1);
         });
 
         document.getElementById("btn-fechar-checkout").addEventListener("click", () => {
             document.getElementById("modal-checkout").classList.add("hidden");
+        });
+
+        document.getElementById("btn-ir-pagamento").addEventListener("click", () => {
+            const nome = document.getElementById("cliente-nome").value.trim();
+            const whats = document.getElementById("cliente-whats").value.trim();
+            if (!nome || !whats) return alert("Por favor, preencha seu Nome e WhatsApp antes de ir para o pagamento.");
+
+            if (tipoEntrega === "entrega") {
+                const ent = obterTaxaEntrega();
+                const rua = document.getElementById("cliente-rua").value.trim();
+                const num = document.getElementById("cliente-numero").value.trim();
+                if (!ent.bairroNome || !rua || !num) return alert("Por favor, selecione o Bairro e preencha Rua e Número.");
+            }
+
+            mostrarEtapaCheckout(2);
+        });
+
+        document.getElementById("btn-voltar-dados").addEventListener("click", () => {
+            mostrarEtapaCheckout(1);
+        });
+
+        document.getElementById("check-pix-pago").addEventListener("change", function() {
+            atualizarEstadoBotaoWhatsapp(this.checked);
         });
 
         document.getElementById("btn-tipo-entrega").addEventListener("click", function() {
@@ -637,12 +726,11 @@
         });
 
         document.getElementById("btn-enviar-whatsapp").addEventListener("click", () => {
+            if (!document.getElementById("check-pix-pago").checked) return;
+
             const nome = document.getElementById("cliente-nome").value.trim();
             const whats = document.getElementById("cliente-whats").value.trim();
             const obs = document.getElementById("cliente-obs").value.trim();
-            
-            if (!nome || !whats) return alert("Por favor, preencha seu Nome e WhatsApp.");
-
             const sub = calcularSubtotal().total;
             const ent = obterTaxaEntrega();
             const totalGeral = sub + ent.taxa;
@@ -655,7 +743,6 @@
                 const num = document.getElementById("cliente-numero").value.trim();
                 const ref = document.getElementById("cliente-ref").value.trim();
 
-                if (!ent.bairroNome || !rua || !num) return alert("Por favor, selecione o Bairro e preencha Rua e Número.");
                 enderecoTexto = `${rua}, nº ${num} - ${ent.bairroNome} (${cfg.nome})${ref ? " | Ref: " + ref : ""}`;
                 linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rua + ", " + num + ", " + ent.bairroNome + ", " + cfg.nome)}`;
             } else {
@@ -674,7 +761,7 @@
                 linkAcionarMotoboy = `\n\n------------------------------\n🛵 *DESPACHAR PARA MOTOBOY:*\nhttps://wa.me/${cfg.whatsappMotoboy}?text=${encodeURIComponent(msgMotoboy)}`;
             }
 
-            const mensagemLoja = `🔥 *NOVO PEDIDO - TIÃO FOOD* 🔥\n📍 *Unidade:* ${cfg.nome}\n\n*ITENS DO PEDIDO:*\n${listaItensMsg}\n💵 *Subtotal:* ${formatarMoeda(sub)}\n🛵 *Entrega:* ${tipoEntrega === "retirada" ? "Retirada (R$ 0,00)" : formatarMoeda(ent.taxa)}\n✅ *TOTAL:* *${formatarMoeda(totalGeral)}*\n\n💳 *Pagamento:* PIX (Enviarei o comprovante a seguir)\n👤 *Cliente:* ${nome}\n📱 *Contato:* ${whats}\n🏠 *Endereço:* ${enderecoTexto}${obs ? "\n📝 *Obs:* " + obs : ""}${linkAcionarMotoboy}`;
+            const mensagemLoja = `🔥 *NOVO PEDIDO PAGO - TIÃO FOOD* 🔥\n📍 *Unidade:* ${cfg.nome}\n\n*ITENS DO PEDIDO:*\n${listaItensMsg}\n💵 *Subtotal:* ${formatarMoeda(sub)}\n🛵 *Entrega:* ${tipoEntrega === "retirada" ? "Retirada (R$ 0,00)" : formatarMoeda(ent.taxa)}\n✅ *TOTAL PAGO:* *${formatarMoeda(totalGeral)}*\n\n💳 *Pagamento:* PIX REALIZADO (Segue comprovante abaixo)\n👤 *Cliente:* ${nome}\n📱 *Contato:* ${whats}\n🏠 *Endereço:* ${enderecoTexto}${obs ? "\n📝 *Obs:* " + obs : ""}${linkAcionarMotoboy}`;
 
             window.open(`https://wa.me/${cfg.whatsappLoja}?text=${encodeURIComponent(mensagemLoja)}`, "_blank");
         });
