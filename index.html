@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tião Food | Aqui é comida de verdade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =========================================================
+           PAINEL DE AJUSTE VISUAL RÁPIDO
+           ========================================================= */
+        :root {
+            --cor-principal: #EE1C1C;       /* Vermelho exato da logo Tião Food */
+            --cor-principal-hover: #c91414; /* Vermelho mais escuro ao passar o mouse */
+            --tamanho-logo-topo: 72px;      /* Tamanho da logo no cabeçalho */
+            --largura-maxima-site: 768px;   /* Largura máxima do catálogo no PC */
+        }
+
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f4f5; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .bg-tiao-red { background-color: var(--cor-principal); }
+        .hover\:bg-tiao-red-dark:hover { background-color: var(--cor-principal-hover); }
+        .text-tiao-red { color: var(--cor-principal); }
+        .border-tiao-red { border-color: var(--cor-principal); }
+        .logo-topo-box { width: var(--tamanho-logo-topo); height: var(--tamanho-logo-topo); }
+        .container-tiao { max-width: var(--largura-maxima-site); margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- MODAL DE TROCA DE CIDADE (ABRE AO CLICAR NO BOTÃO DA CIDADE NO CABEÇALHO) -->
+    <div id="modal-cidade" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center relative">
+            <button type="button" id="btn-fechar-modal-cidade" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-36 h-36 rounded-3xl mx-auto mb-4 shadow-xl overflow-hidden bg-tiao-red">
+                <img src="./tiao_food.jpg" alt="Tião Food" class="w-full h-full object-cover scale-110">
+            </div>
+            <h2 class="text-2xl font-extrabold text-gray-900">Escolha sua Cidade</h2>
+            <p class="text-xs font-bold text-tiao-red uppercase tracking-wider mt-1">Aqui é comida de verdade</p>
+            <p class="text-sm text-gray-500 mt-3 mb-6">Selecione a unidade para carregar os bairros, taxas e WhatsApp de atendimento:</p>
+            
+            <div id="lista-botoes-cidades" class="space-y-3">
+                <button type="button" data-cidade="serra" class="btn-cidade w-full py-3.5 px-4 bg-tiao-red hover:bg-tiao-red-dark text-white font-bold rounded-xl flex items-center justify-between transition shadow-md cursor-pointer">
+                    <span class="flex items-center gap-3 pointer-events-none"><i class="fas fa-map-marker-alt text-amber-300"></i> Serra / ES</span>
+                    <i class="fas fa-chevron-right text-sm pointer-events-none"></i>
+                </button>
+                <button type="button" data-cidade="nacip" class="btn-cidade w-full py-3.5 px-4 bg-stone-800 hover:bg-stone-900 text-white font-bold rounded-xl flex items-center justify-between transition shadow-md cursor-pointer">
+                    <span class="flex items-center gap-3 pointer-events-none"><i class="fas fa-map-marker-alt text-amber-300"></i> Nacip Raydan / MG</span>
+                    <i class="fas fa-chevron-right text-sm pointer-events-none"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="bg-tiao-red text-white shadow-md sticky top-0 z-30">
+        <div class="container-tiao px-4 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="logo-topo-box rounded-2xl overflow-hidden shrink-0 bg-tiao-red">
+                    <img src="./tiao_food.jpg" alt="Logo Tião Food" class="w-full h-full object-cover scale-110">
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl leading-tight tracking-tight">Tião Food</h1>
+                    <button type="button" id="btn-trocar-cidade" class="text-xs bg-black/25 hover:bg-black/35 px-3 py-1 rounded-full flex items-center gap-1.5 mt-1 transition cursor-pointer">
+                        <i class="fas fa-map-marker-alt text-amber-300"></i>
+                        <span id="header-cidade-nome">Serra / ES</span>
+                        <i class="fas fa-chevron-down text-[9px] ml-0.5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="inline-flex items-center gap-1.5 bg-green-600 border border-green-400/40 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                    <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span> Aberto
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER DESTAQUE -->
+    <div class="container-tiao px-4 pt-4">
+        <div class="bg-stone-900 text-white rounded-2xl overflow-hidden shadow-md relative border border-stone-800">
+            <div class="grid grid-cols-12 items-center">
+                <div class="col-span-7 p-4 z-10">
+                    <span class="text-[10px] uppercase tracking-wider bg-tiao-red text-white font-bold px-2 py-0.5 rounded">Produção Artesanal</span>
+                    <h2 class="text-base sm:text-lg font-extrabold mt-1.5 leading-snug">Aqui é comida de verdade!</h2>
+                    <p class="text-xs text-stone-300 mt-1" id="banner-subtitulo">Crocância de verdade, sô! Peça agora e receba fresquinho na Serra.</p>
+                </div>
+                <div class="col-span-5 h-32 relative bg-stone-800">
+                    <img src="./tiao_chips.jpg" alt="Tião Chips" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-stone-900 via-stone-900/40 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO POR CATEGORIAS -->
+    <div class="container-tiao px-4 mt-3 sticky top-[88px] z-20 bg-[#f4f4f5] py-2">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar" id="categorias-tabs">
+            <button type="button" class="bg-tiao-red text-white px-4 py-1.5 rounded-full text-sm font-bold whitespace-nowrap shadow-sm">Todos</button>
+            <button type="button" class="bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-bold whitespace-nowrap shadow-sm">Tião Chips</button>
+            <button type="button" class="bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-bold whitespace-nowrap shadow-sm">Tiãorresmo</button>
+        </div>
+    </div>
+
+    <!-- LISTA DE PRODUTOS (JÁ PRÉ-RENDERIZADA PARA EDITAR VISUALMENTE) -->
+    <main class="container-tiao px-4 mt-1 space-y-4" id="lista-produtos">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col">
+            <div class="w-full h-44 sm:h-52 bg-stone-100 relative overflow-hidden">
+                <img src="./tiao_chips.jpg" alt="Tião Chips 60g" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase tracking-wider text-white bg-black/70 px-2.5 py-1 rounded-lg">Tião Chips</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-extrabold text-gray-900 text-lg">Tião Chips 60g</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">Crocância de verdade, sô! Chips artesanais de banana verde selecionada, super sequinhos.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                    <span class="font-black text-gray-900 text-xl">R$ 5,00</span>
+                    <button type="button" class="bg-tiao-red text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5"><i class="fas fa-plus text-xs"></i> Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col">
+            <div class="w-full h-44 sm:h-52 bg-stone-100 relative overflow-hidden">
+                <img src="./tiao_chips.jpg" alt="Tião Chips 130g" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase tracking-wider text-white bg-black/70 px-2.5 py-1 rounded-lg">Tião Chips</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-extrabold text-gray-900 text-lg">Tião Chips 130g</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">Pacote tamanho família dos nossos chips artesanais de banana verde crocante.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                    <span class="font-black text-gray-900 text-xl">R$ 10,00</span>
+                    <button type="button" class="bg-tiao-red text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5"><i class="fas fa-plus text-xs"></i> Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col">
+            <div class="w-full h-44 sm:h-52 bg-stone-100 relative overflow-hidden">
+                <img src="./tiaorresmo.jpg" alt="Tiãorresmo 200g" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase tracking-wider text-white bg-black/70 px-2.5 py-1 rounded-lg">Tiãorresmo</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-extrabold text-gray-900 text-lg">Tiãorresmo 200g</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">O torresmo mais crocante da roça! Pururuca artesanal sequinha por fora e macia por dentro.</p>
+                </div>
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                    <span class="font-black text-gray-900 text-xl">R$ 20,00</span>
+                    <button type="button" class="bg-tiao-red text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5"><i class="fas fa-plus text-xs"></i> Adicionar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BARRA FLUTUANTE DO CARRINHO -->
+    <div id="barra-carrinho" class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 p-3 shadow-2xl z-30 hidden">
+        <div class="container-tiao">
+            <button type="button" id="btn-abrir-sacola" class="w-full bg-tiao-red hover:bg-tiao-red-dark text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-between shadow-lg transition cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <span id="carrinho-qtd" class="bg-black/25 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+                    <span>Ver Sacola</span>
+                </div>
+                <span id="carrinho-subtotal" class="text-base font-extrabold">R$ 0,00</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHECKOUT -->
+    <div id="modal-checkout" class="fixed inset-0 bg-black/65 z-50 hidden flex items-end sm:items-center justify-center backdrop-blur-sm">
+        <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl">
+            
+            <div class="p-4 border-b flex items-center justify-between">
+                <h3 class="font-bold text-lg text-gray-800"><i class="fas fa-shopping-bag text-tiao-red mr-2"></i>Finalizar Pedido (<span id="checkout-cidade-titulo">Serra / ES</span>)</h3>
+                <button type="button" id="btn-fechar-checkout" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-5 flex-1">
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider mb-2">Seus Itens</h4>
+                    <div id="checkout-itens" class="space-y-2 bg-gray-50 p-3 rounded-xl border border-gray-100"></div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Seus Dados</h4>
+                    <input type="text" id="cliente-nome" placeholder="Seu Nome Completo *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                    <input type="tel" id="cliente-whats" placeholder="Seu WhatsApp (DDD + Número) *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Entrega ou Retirada</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-tipo-entrega" class="py-2.5 px-3 rounded-xl border-2 border-tiao-red bg-red-50 text-tiao-red font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fas fa-motorcycle"></i> Entrega
+                        </button>
+                        <button type="button" id="btn-tipo-retirada" class="py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fas fa-store"></i> Retirar no Local
+                        </button>
+                    </div>
+
+                    <div id="box-endereco" class="space-y-2.5 pt-1">
+                        <select id="select-bairro" class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white focus:outline-red-500"></select>
+                        <input type="text" id="cliente-rua" placeholder="Rua / Avenida *" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="cliente-numero" placeholder="Número *" class="col-span-1 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                            <input type="text" id="cliente-ref" placeholder="Complemento / Ponto de Ref." class="col-span-2 p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Forma de Pagamento</h4>
+                    <label id="label-pix" class="flex items-center justify-between p-3 border-2 border-tiao-red bg-red-50/40 rounded-xl cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="pagamento" value="PIX" checked class="accent-red-600 w-4 h-4">
+                            <div>
+                                <p class="font-bold text-sm text-gray-800"><i class="fab fa-pix text-teal-600 mr-1"></i> PIX (QR Code ou Copia e Cola)</p>
+                                <p class="text-xs text-gray-500">Aprovação imediata com código gerado na tela</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div id="box-pix" class="bg-teal-50 border border-teal-200 rounded-xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-teal-800 uppercase"><i class="fas fa-qrcode mr-1"></i> Pague com PIX</span>
+                        <span id="pix-valor-badge" class="text-xs font-extrabold bg-teal-600 text-white px-2.5 py-0.5 rounded">R$ 0,00</span>
+                    </div>
+
+                    <!-- QR CODE GERADO DINAMICAMENTE -->
+                    <div class="flex flex-col items-center justify-center bg-white border border-teal-200 rounded-xl p-3 shadow-xs">
+                        <img id="pix-qrcode-img" src="" alt="QR Code PIX" class="w-44 h-44 object-contain">
+                        <span class="text-[11px] font-semibold text-gray-500 mt-1.5">Aponte a câmera do app do seu banco para pagar</span>
+                    </div>
+
+                    <p class="text-xs text-teal-700">Ou copie o código abaixo e anexe o comprovante no WhatsApp ao enviar o pedido:</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="pix-copia-cola" readonly class="w-full bg-white border border-teal-300 rounded-lg px-2.5 py-2 text-xs text-gray-600 font-mono select-all">
+                        <button type="button" id="btn-copiar-pix" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer">
+                            <i class="fas fa-copy mr-1"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <textarea id="cliente-obs" rows="2" placeholder="Alguma observação? (Ex: deixar na portaria, etc.)" class="w-full p-3 border border-gray-300 rounded-xl text-sm focus:outline-red-500"></textarea>
+                </div>
+
+                <div class="bg-gray-100 p-3.5 rounded-xl space-y-1.5 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Subtotal</span>
+                        <span id="resumo-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>Taxa de Entrega</span>
+                        <span id="resumo-frete">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between font-extrabold text-base text-gray-900 pt-1.5 border-t border-gray-200">
+                        <span>Total a Pagar</span>
+                        <span id="resumo-total">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t bg-white">
+                <button type="button" id="btn-enviar-whatsapp" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg text-base transition cursor-pointer">
+                    <i class="fab fa-whatsapp text-xl"></i> Enviar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const CONFIG_UNIDADES = {
+            serra: {
+                nome: "Serra / ES",
+                subtituloBanner: "Crocância de verdade, sô! Peça agora e receba fresquinho na Serra.",
+                whatsappLoja: "5527999125869",
+                whatsappMotoboy: "5527988888888",
+                enderecoColeta: "Jardim Atlântico / Jacaraípe - Serra/ES",
+                chavePix: "06526512674",
+                nomeRecebedor: "SEBASTIAO FERREIRA DE ALM",
+                cidadePix: "Serra",
+                cepPix: "29175-259"
+            },
+            nacip: {
+                nome: "Nacip Raydan / MG",
+                subtituloBanner: "Crocância de verdade, sô! Peça agora e receba fresquinho em Nacip Raydan.",
+                whatsappLoja: "5533988666307",
+                whatsappMotoboy: "5533988888888",
+                enderecoColeta: "Centro - Nacip Raydan/MG",
+                chavePix: "06526512674",
+                nomeRecebedor: "SEBASTIAO FERREIRA DE ALM",
+                cidadePix: "Serra",
+                cepPix: "29175-259"
+            }
+        };
+
+        const BAIRROS_TAXAS = {
+            serra: [
+                { bairro: "Jardim Atlântico", taxa: 4.00 },
+                { bairro: "Jacaraípe", taxa: 5.00 },
+                { bairro: "Costa Dourada / Castelândia", taxa: 6.00 },
+                { bairro: "Manguinhos", taxa: 8.00 },
+                { bairro: "Laranjeiras", taxa: 12.00 }
+            ],
+            nacip: [
+                { bairro: "Centro", taxa: 3.00 },
+                { bairro: "Perímetro Urbano", taxa: 4.00 },
+                { bairro: "Zona Rural Próxima", taxa: 10.00 }
+            ]
+        };
+
+        const PRODUTOS = [
+            {
+                id: "1",
+                categoria: "Tião Chips",
+                nome: "Tião Chips 60g",
+                descricao: "Crocância de verdade, sô! Chips artesanais de banana verde selecionada, super sequinhos.",
+                preco: 5.00,
+                imagem: "./tiao_chips.jpg",
+                cidades: ["serra", "nacip"]
+            },
+            {
+                id: "2",
+                categoria: "Tião Chips",
+                nome: "Tião Chips 130g",
+                descricao: "Pacote tamanho família dos nossos chips artesanais de banana verde crocante.",
+                preco: 10.00,
+                imagem: "./tiao_chips.jpg",
+                cidades: ["serra", "nacip"]
+            },
+            {
+                id: "3",
+                categoria: "Tiãorresmo",
+                nome: "Tiãorresmo 200g",
+                descricao: "O torresmo mais crocante da roça! Pururuca artesanal sequinha por fora e macia por dentro.",
+                preco: 20.00,
+                imagem: "./tiaorresmo.jpg",
+                cidades: ["serra", "nacip"]
+            }
+        ];
+
+        let cidadeAtual = "serra";
+        let categoriaAtual = "todos";
+        let carrinho = {};
+        let tipoEntrega = "entrega";
+
+        const formatarMoeda = (valor) => "R$ " + Number(valor).toFixed(2).replace(".", ",");
+
+        function selecionarCidade(cidade) {
+            cidadeAtual = cidade;
+            const cfg = CONFIG_UNIDADES[cidade];
+            document.getElementById("header-cidade-nome").textContent = cfg.nome;
+            document.getElementById("checkout-cidade-titulo").textContent = cfg.nome;
+            document.getElementById("banner-subtitulo").textContent = cfg.subtituloBanner;
+            document.getElementById("modal-cidade").classList.add("hidden");
+
+            const selectBairro = document.getElementById("select-bairro");
+            selectBairro.innerHTML = '<option value="">Selecione seu Bairro *</option>';
+            const listaBairros = BAIRROS_TAXAS[cidade] || [];
+            listaBairros.forEach((b, idx) => {
+                const opt = document.createElement("option");
+                opt.value = String(idx);
+                opt.textContent = b.bairro + " (+ " + formatarMoeda(b.taxa) + ")";
+                selectBairro.appendChild(opt);
+            });
+
+            categoriaAtual = "todos";
+            renderizarAbasCategorias();
+            renderizarProdutos();
+            atualizarBarraCarrinho();
+        }
+
+        function renderizarAbasCategorias() {
+            const produtosCidade = PRODUTOS.filter(p => p.cidades.includes(cidadeAtual));
+            const categorias = ["todos"].concat(Array.from(new Set(produtosCidade.map(p => p.categoria))));
+            const container = document.getElementById("categorias-tabs");
+            container.innerHTML = "";
+
+            categorias.forEach(cat => {
+                const ativo = categoriaAtual === cat;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = cat === "todos" ? "Todos" : cat;
+                btn.className = (ativo ? "bg-tiao-red text-white" : "bg-white text-gray-700") + " px-4 py-1.5 rounded-full text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer";
+                btn.addEventListener("click", () => {
+                    categoriaAtual = cat;
+                    renderizarAbasCategorias();
+                    renderizarProdutos();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderizarProdutos() {
+            const container = document.getElementById("lista-produtos");
+            container.innerHTML = "";
+
+            const filtrados = PRODUTOS.filter(p => {
+                const matchCidade = !cidadeAtual || p.cidades.includes(cidadeAtual);
+                const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
+                return matchCidade && matchCat;
+            });
+
+            filtrados.forEach(prod => {
+                const qtd = carrinho[prod.id] || 0;
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col";
+
+                card.innerHTML = `
+                    <div class="w-full h-44 sm:h-52 bg-stone-100 relative overflow-hidden">
+                        <img src="${prod.imagem}" alt="${prod.nome}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase tracking-wider text-white bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+                            ${prod.categoria}
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-gray-900 text-lg">${prod.nome}</h3>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">${prod.descricao}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                            <span class="font-black text-gray-900 text-xl">${formatarMoeda(prod.preco)}</span>
+                            <div class="acao-produto"></div>
+                        </div>
+                    </div>
+                `;
+
+                const boxAcao = card.querySelector(".acao-produto");
+                if (qtd === 0) {
+                    const btnAdd = document.createElement("button");
+                    btnAdd.type = "button";
+                    btnAdd.className = "bg-tiao-red hover:bg-tiao-red-dark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer";
+                    btnAdd.innerHTML = '<i class="fas fa-plus text-xs"></i> Adicionar';
+                    btnAdd.addEventListener("click", () => alterarQtd(prod.id, 1));
+                    boxAcao.appendChild(btnAdd);
+                } else {
+                    const ctrl = document.createElement("div");
+                    ctrl.className = "flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl px-3 py-1.5";
+                    
+                    const btnMenos = document.createElement("button");
+                    btnMenos.type = "button";
+                    btnMenos.className = "text-tiao-red font-extrabold w-6 h-6 flex items-center justify-center text-lg cursor-pointer";
+                    btnMenos.textContent = "-";
+                    btnMenos.addEventListener("click", () => alterarQtd(prod.id, -1));
+
+                    const spanQtd = document.createElement("span");
+                    spanQtd.className = "font-extrabold text-base text-gray-900";
+                    spanQtd.textContent = String(qtd);
+
+                    const btnMais = document.createElement("button");
+                    btnMais.type = "button";
+                    btnMais.className = "text-tiao-red font-extrabold w-6 h-6 flex items-center justify-center text-lg cursor-pointer";
+                    btnMais.textContent = "+";
+                    btnMais.addEventListener("click", () => alterarQtd(prod.id, 1));
+
+                    ctrl.append(btnMenos, spanQtd, btnMais);
+                    boxAcao.appendChild(ctrl);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function alterarQtd(id, delta) {
+            carrinho[id] = (carrinho[id] || 0) + delta;
+            if (carrinho[id] <= 0) delete carrinho[id];
+            renderizarProdutos();
+            atualizarBarraCarrinho();
+            if (!document.getElementById("modal-checkout").classList.contains("hidden")) {
+                renderizarCheckoutItens();
+                atualizarTotais();
+            }
+        }
+
+        function calcularSubtotal() {
+            let total = 0, itens = 0;
+            Object.keys(carrinho).forEach(id => {
+                const prod = PRODUTOS.find(p => p.id === id);
+                if (prod) {
+                    total += prod.preco * carrinho[id];
+                    itens += carrinho[id];
+                }
+            });
+            return { total, itens };
+        }
+
+        function atualizarBarraCarrinho() {
+            const res = calcularSubtotal();
+            const barra = document.getElementById("barra-carrinho");
+            if (res.itens > 0) {
+                barra.classList.remove("hidden");
+                document.getElementById("carrinho-qtd").textContent = String(res.itens);
+                document.getElementById("carrinho-subtotal").textContent = formatarMoeda(res.total);
+            } else {
+                barra.classList.add("hidden");
+                document.getElementById("modal-checkout").classList.add("hidden");
+            }
+        }
+
+        function renderizarCheckoutItens() {
+            const container = document.getElementById("checkout-itens");
+            container.innerHTML = "";
+            Object.keys(carrinho).forEach(id => {
+                const prod = PRODUTOS.find(p => p.id === id);
+                if (prod) {
+                    const row = document.createElement("div");
+                    row.className = "flex items-center justify-between text-sm py-1.5 border-b border-gray-200 last:border-0";
+                    row.innerHTML = `
+                        <div>
+                            <span class="font-bold text-tiao-red">${carrinho[id]}x</span> 
+                            <span class="font-semibold text-gray-800">${prod.nome}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-gray-800">${formatarMoeda(prod.preco * carrinho[id])}</span>
+                        </div>
+                    `;
+                    const btnDel = document.createElement("button");
+                    btnDel.type = "button";
+                    btnDel.className = "text-red-500 text-xs px-2 py-1 bg-red-50 rounded-lg cursor-pointer";
+                    btnDel.innerHTML = '<i class="fas fa-trash"></i>';
+                    btnDel.addEventListener("click", () => alterarQtd(prod.id, -1));
+                    row.querySelector("div:last-child").appendChild(btnDel);
+                    container.appendChild(row);
+                }
+            });
+        }
+
+        function obterTaxaEntrega() {
+            if (tipoEntrega === "retirada" || !cidadeAtual) return { taxa: 0, bairroNome: "Retirada no Local" };
+            const idx = document.getElementById("select-bairro").value;
+            if (idx === "") return { taxa: 0, bairroNome: "" };
+            const item = BAIRROS_TAXAS[cidadeAtual][Number(idx)];
+            return { taxa: item.taxa, bairroNome: item.bairro };
+        }
+
+        function atualizarTotais() {
+            const sub = calcularSubtotal().total;
+            const frete = obterTaxaEntrega().taxa;
+            const totalGeral = sub + frete;
+
+            document.getElementById("resumo-subtotal").textContent = formatarMoeda(sub);
+            document.getElementById("resumo-frete").textContent = tipoEntrega === "retirada" ? "Grátis (Retirada)" : formatarMoeda(frete);
+            document.getElementById("resumo-total").textContent = formatarMoeda(totalGeral);
+            document.getElementById("pix-valor-badge").textContent = formatarMoeda(totalGeral);
+
+            const cfg = CONFIG_UNIDADES[cidadeAtual];
+            const codigoPix = gerarPixCopiaCola(cfg.chavePix, cfg.nomeRecebedor, cfg.cidadePix, cfg.cepPix, totalGeral);
+            document.getElementById("pix-copia-cola").value = codigoPix;
+            document.getElementById("pix-qrcode-img").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(codigoPix);
+        }
+
+        function gerarPixCopiaCola(chave, nome, cidade, cep, valor) {
+            const campo = (id, val) => id + String(val.length).padStart(2, "0") + val;
+            const limpar = (txt, max) => txt.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_ ]/g, "").toUpperCase().substring(0, max);
+
+            const payloadSemCRC = 
+                campo("00", "01") +
+                campo("26", campo("00", "br.gov.bcb.pix") + campo("01", chave.trim())) +
+                campo("52", "0000") +
+                campo("53", "986") +
+                campo("54", valor.toFixed(2)) +
+                campo("58", "BR") +
+                campo("59", limpar(nome, 25)) +
+                campo("60", cidade.trim().substring(0, 15)) +
+                campo("61", cep.trim()) +
+                campo("62", campo("05", "TIAOFOOD")) +
+                "6304";
+
+            let crc = 0xFFFF;
+            for (let i = 0; i < payloadSemCRC.length; i++) {
+                crc ^= payloadSemCRC.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+                }
+            }
+            return payloadSemCRC + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+        }
+
+        document.querySelectorAll(".btn-cidade").forEach(btn => {
+            btn.addEventListener("click", () => selecionarCidade(btn.getAttribute("data-cidade")));
+        });
+
+        document.getElementById("btn-trocar-cidade").addEventListener("click", () => {
+            document.getElementById("modal-cidade").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-fechar-modal-cidade").addEventListener("click", () => {
+            document.getElementById("modal-cidade").classList.add("hidden");
+        });
+
+        document.getElementById("btn-abrir-sacola").addEventListener("click", () => {
+            document.getElementById("modal-checkout").classList.remove("hidden");
+            renderizarCheckoutItens();
+            atualizarTotais();
+        });
+
+        document.getElementById("btn-fechar-checkout").addEventListener("click", () => {
+            document.getElementById("modal-checkout").classList.add("hidden");
+        });
+
+        document.getElementById("btn-tipo-entrega").addEventListener("click", function() {
+            tipoEntrega = "entrega";
+            this.className = "py-2.5 px-3 rounded-xl border-2 border-tiao-red bg-red-50 text-tiao-red font-bold text-sm flex items-center justify-center gap-2 cursor-pointer";
+            document.getElementById("btn-tipo-retirada").className = "py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer";
+            document.getElementById("box-endereco").classList.remove("hidden");
+            atualizarTotais();
+        });
+
+        document.getElementById("btn-tipo-retirada").addEventListener("click", function() {
+            tipoEntrega = "retirada";
+            this.className = "py-2.5 px-3 rounded-xl border-2 border-tiao-red bg-red-50 text-tiao-red font-bold text-sm flex items-center justify-center gap-2 cursor-pointer";
+            document.getElementById("btn-tipo-entrega").className = "py-2.5 px-3 rounded-xl border border-gray-200 bg-white text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer";
+            document.getElementById("box-endereco").classList.add("hidden");
+            atualizarTotais();
+        });
+
+        document.getElementById("select-bairro").addEventListener("change", atualizarTotais);
+
+        document.getElementById("btn-copiar-pix").addEventListener("click", () => {
+            const input = document.getElementById("pix-copia-cola");
+            input.select();
+            input.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(input.value);
+            alert("Código PIX Copia e Cola copiado!");
+        });
+
+        document.getElementById("btn-enviar-whatsapp").addEventListener("click", () => {
+            const nome = document.getElementById("cliente-nome").value.trim();
+            const whats = document.getElementById("cliente-whats").value.trim();
+            const obs = document.getElementById("cliente-obs").value.trim();
+            
+            if (!nome || !whats) return alert("Por favor, preencha seu Nome e WhatsApp.");
+
+            const sub = calcularSubtotal().total;
+            const ent = obterTaxaEntrega();
+            const totalGeral = sub + ent.taxa;
+            const cfg = CONFIG_UNIDADES[cidadeAtual];
+
+            let enderecoTexto = "", linkMaps = "";
+
+            if (tipoEntrega === "entrega") {
+                const rua = document.getElementById("cliente-rua").value.trim();
+                const num = document.getElementById("cliente-numero").value.trim();
+                const ref = document.getElementById("cliente-ref").value.trim();
+
+                if (!ent.bairroNome || !rua || !num) return alert("Por favor, selecione o Bairro e preencha Rua e Número.");
+                enderecoTexto = `${rua}, nº ${num} - ${ent.bairroNome} (${cfg.nome})${ref ? " | Ref: " + ref : ""}`;
+                linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rua + ", " + num + ", " + ent.bairroNome + ", " + cfg.nome)}`;
+            } else {
+                enderecoTexto = `RETIRADA NO LOCAL (${cfg.enderecoColeta})`;
+            }
+
+            let listaItensMsg = "";
+            Object.keys(carrinho).forEach(id => {
+                const prod = PRODUTOS.find(p => p.id === id);
+                if (prod) listaItensMsg += `▪️ *${carrinho[id]}x* ${prod.nome} — ${formatarMoeda(prod.preco * carrinho[id])}\n`;
+            });
+
+            let linkAcionarMotoboy = "";
+            if (tipoEntrega === "entrega") {
+                const msgMotoboy = `🛵 *NOVA ENTREGA - TIÃO FOOD (${cfg.nome})*\n\n📦 *Coleta:* ${cfg.enderecoColeta}\n📍 *Entrega:* ${enderecoTexto}\n🗺️ *Maps:* ${linkMaps}\n\n👤 *Cliente:* ${nome} (${whats})\n💰 *Taxa da Entrega:* ${formatarMoeda(ent.taxa)}\n💳 *Pagamento:* PIX (Já pago na loja)`;
+                linkAcionarMotoboy = `\n\n------------------------------\n🛵 *DESPACHAR PARA MOTOBOY:*\nhttps://wa.me/${cfg.whatsappMotoboy}?text=${encodeURIComponent(msgMotoboy)}`;
+            }
+
+            const mensagemLoja = `🔥 *NOVO PEDIDO - TIÃO FOOD* 🔥\n📍 *Unidade:* ${cfg.nome}\n\n*ITENS DO PEDIDO:*\n${listaItensMsg}\n💵 *Subtotal:* ${formatarMoeda(sub)}\n🛵 *Entrega:* ${tipoEntrega === "retirada" ? "Retirada (R$ 0,00)" : formatarMoeda(ent.taxa)}\n✅ *TOTAL:* *${formatarMoeda(totalGeral)}*\n\n💳 *Pagamento:* PIX (Enviarei o comprovante a seguir)\n👤 *Cliente:* ${nome}\n📱 *Contato:* ${whats}\n🏠 *Endereço:* ${enderecoTexto}${obs ? "\n📝 *Obs:* " + obs : ""}${linkAcionarMotoboy}`;
+
+            window.open(`https://wa.me/${cfg.whatsappLoja}?text=${encodeURIComponent(mensagemLoja)}`, "_blank");
+        });
+
+        // INICIALIZA AUTOMATICAMENTE EM SERRA / ES AO ABRIR A PÁGINA
+        selecionarCidade("serra");
+    })();
+    </script>
+</body>
+</html>
