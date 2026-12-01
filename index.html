@@ -194,7 +194,12 @@
                 <!-- ETAPA 1: DADOS E ENDEREÇO -->
                 <div id="etapa-1-dados" class="space-y-5">
                     <div>
-                        <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider mb-2">Seus Itens</h4>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase text-gray-400 tracking-wider">Seus Itens</h4>
+                            <button type="button" id="btn-limpar-sacola" class="text-xs font-bold text-red-600 hover:text-red-700 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fas fa-trash-alt text-[11px]"></i> Limpar sacola
+                            </button>
+                        </div>
                         <div id="checkout-itens" class="space-y-2 bg-gray-50 p-3 rounded-xl border border-gray-100"></div>
                     </div>
 
@@ -313,7 +318,7 @@
                 nome: "Serra / ES",
                 subtituloBanner: "Crocância de verdade, sô! Peça agora e receba fresquinho na Serra.",
                 whatsappLoja: "5527999125869",
-                whatsappMotoboy: "5527988888888",
+                whatsappMotoboy: "5527995098554",
                 enderecoColeta: "Jardim Atlântico / Jacaraípe - Serra/ES",
                 chavePix: "06526512674",
                 nomeRecebedor: "SEBASTIAO FERREIRA DE ALM",
@@ -323,8 +328,8 @@
             nacip: {
                 nome: "Nacip Raydan / MG",
                 subtituloBanner: "Crocância de verdade, sô! Peça agora e receba fresquinho em Nacip Raydan.",
-                whatsappLoja: "5533988666307",
-                whatsappMotoboy: "5533988888888",
+                whatsappLoja: "5527999125869",
+                whatsappMotoboy: "5533988666307",
                 enderecoColeta: "Centro - Nacip Raydan/MG",
                 chavePix: "06526512674",
                 nomeRecebedor: "SEBASTIAO FERREIRA DE ALM",
@@ -406,7 +411,6 @@
                 sub.textContent = "Etapa 2 de 2 — Pagamento PIX e Envio";
                 atualizarTotais();
 
-                // Reseta o checkbox de pagamento ao entrar na etapa 2
                 const chk = document.getElementById("check-pix-pago");
                 chk.checked = false;
                 atualizarEstadoBotaoWhatsapp(false);
@@ -549,6 +553,12 @@
             }
         }
 
+        function limparSacola() {
+            carrinho = {};
+            renderizarProdutos();
+            atualizarBarraCarrinho();
+        }
+
         function calcularSubtotal() {
             let total = 0, itens = 0;
             Object.keys(carrinho).forEach(id => {
@@ -674,6 +684,10 @@
 
         document.getElementById("btn-fechar-checkout").addEventListener("click", () => {
             document.getElementById("modal-checkout").classList.add("hidden");
+        });
+
+        document.getElementById("btn-limpar-sacola").addEventListener("click", () => {
+            limparSacola();
         });
 
         document.getElementById("btn-ir-pagamento").addEventListener("click", () => {
